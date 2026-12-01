@@ -1630,6 +1630,11 @@ svg.grafico .g-vazio { fill: #E6DFD6; }
 /* marcado continua marcado no hover: o hover só vale para os que ainda não foram escolhidos */
 .escala label:hover input:checked + span, .escala input:checked + span { background: var(--terra); color: #fff; }
 
+/* ---- v0.20 · "Você vai" no mesmo tamanho do botão Cancelar ao lado ---- */
+.chip.chip-vai { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; font-size: 13px; font-weight: 600; box-sizing: border-box; }
+/* pontos do gráfico sem a entrada subindo: aparecem já no lugar */
+.g-ponto { opacity: 1; animation: none; }
+
 #demo-barra{position:fixed;right:16px;bottom:16px;z-index:150;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:Inter,system-ui,sans-serif}
 #demo-barra .demo-toggle{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 14px;border-radius:999px;background:#1E1A17;color:#F6F2EC;font-size:12px;font-weight:500;cursor:pointer;user-select:none;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 #demo-barra .demo-toggle:hover{transform:translateY(-1px)}
@@ -5309,7 +5314,7 @@ async function atletaColetivos(a, corpo) {
         h('div', null, h('strong', null, e.titulo), h('div', { class: 'mudo' }, [fmtData(e.data), e.hora?.slice(0, 5), e.local].filter(Boolean).join(' · ')),
           e.tema && h('div', null, e.tema), kmAlt(e) && h('div', { class: 'mudo' }, kmAlt(e)), e.vagas && h('div', { class: 'mudo', style: 'font-size:.85rem' }, `${Math.max(vagas[e.id] ?? 0, 0)} vagas livres`)),
         temDireito && (confirmado
-          ? h('div', { class: 'linha' }, h('span', { class: 'chip fisio' }, 'Você vai'), h('button', { class: 'leve mini', onclick: async () => { await q(sb.from('inscricoes').update({ status: 'cancelado' }).eq('evento_id', e.id).eq('atleta_id', a.id)); atletaColetivos(a, corpo); } }, 'Cancelar'))
+          ? h('div', { class: 'linha' }, h('span', { class: 'chip fisio chip-vai' }, 'Você vai'), h('button', { class: 'leve mini', onclick: async () => { await q(sb.from('inscricoes').update({ status: 'cancelado' }).eq('evento_id', e.id).eq('atleta_id', a.id)); atletaColetivos(a, corpo); } }, 'Cancelar'))
           : h('button', { disabled: lotado, onclick: async () => {
               if (minha) await q(sb.from('inscricoes').update({ status: 'confirmado' }).eq('evento_id', e.id).eq('atleta_id', a.id));
               else await q(sb.from('inscricoes').insert({ evento_id: e.id, atleta_id: a.id }));
