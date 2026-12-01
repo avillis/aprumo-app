@@ -1597,6 +1597,11 @@ fieldset.qz-q legend { padding: 0; margin-bottom: 12px; display: flex; flex-dire
 }
 @media (max-width: 899px) { body.com-casca:not(.com-nav) { padding-bottom: 12px; } }
 
+/* ---- v0.20 · Suas marcas: mesma divisória das seções do formulário ---- */
+.editor-marcas { margin-top: 16px; padding-top: 24px; border-top: 1px solid var(--linha); }
+.editor-marcas > h2 { margin: 0 0 4px; font-size: 16px; }
+.editor-marcas > p.mudo { margin: 0 0 8px; }
+
 #demo-barra{position:fixed;right:16px;bottom:16px;z-index:150;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:Inter,system-ui,sans-serif}
 #demo-barra .demo-toggle{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 14px;border-radius:999px;background:#1E1A17;color:#F6F2EC;font-size:12px;font-weight:500;cursor:pointer;user-select:none;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 #demo-barra .demo-toggle:hover{transform:translateY(-1px)}
@@ -5812,7 +5817,7 @@ function editorMarcas(m) {
   const th = (...t) => h('thead', null, h('tr', null, t.map((x) => h('th', null, x))));
   const tab = (cab, linhas) => h('div', { class: 'rolar' }, h('table', { class: 'tabela marcas' }, cab, h('tbody', null, linhas)));
   const sub = (t, aj) => [h('h3', { style: 'margin:1.1rem 0 .2rem' }, t), aj && h('div', { class: 'ajuda', style: 'margin-bottom:.4rem' }, aj)];
-  const el = h('div', { class: 'cheio editor-marcas', style: 'margin-top:.5rem' },
+  const el = h('div', { class: 'cheio editor-marcas' },
     h('h2', { style: 'margin-bottom:.2rem' }, 'Suas marcas'),
     h('p', { class: 'mudo', style: 'margin-top:0' }, 'Tudo opcional. Preencha o que você tiver, de preferência dos últimos 12 a 18 meses. Tempo no formato 4:05, 22:30 ou 1:45:10. Isso adianta o seu planejamento.'),
     sub('Testes', 'Já fez teste de 1 km ou de 3 km? Informe o último.'),
