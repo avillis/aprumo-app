@@ -1625,6 +1625,9 @@ svg.grafico .g-vazio { fill: #E6DFD6; }
 /* ---- v0.20 · escala: número e fundo mudam juntos (o hover só transicionava o fundo, e o texto virava branco antes) ---- */
 .escala span, .escala label:hover span { transition: background-color .2s ease, color .2s ease; }
 
+/* ---- v0.20 · treino: data e título centralizados na vertical com o deslizar (e o comentário, quando aparece) ---- */
+@media (min-width: 900px) { .lista .item.rel-item.sessao { align-items: center; } }
+
 #demo-barra{position:fixed;right:16px;bottom:16px;z-index:150;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:Inter,system-ui,sans-serif}
 #demo-barra .demo-toggle{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 14px;border-radius:999px;background:#1E1A17;color:#F6F2EC;font-size:12px;font-weight:500;cursor:pointer;user-select:none;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 #demo-barra .demo-toggle:hover{transform:translateY(-1px)}
